@@ -65,4 +65,37 @@ END INTERFACE
    ! 7)  An interface block is an independent scoping unit, so any 
    !     dummy variables used in the interface block MUST BE DECLARED
    !     SEPARATELY WITHIN THE BLOCK, even if they were declared in 
-   !     the surrounding scoping unit. 
+   !     the surrounding scoping unit.
+
+
+   ! Notes on interfaces:
+
+
+
+  PROGRAM test_interface
+
+    REAL,DIMENSION(10)  :: x, y         ! x and y declared in main
+    INTEGER  :: n                       ! n declared in main
+
+    ...
+
+    INTERFACE
+        SUBROUTINE proc (x,y,n)
+        IMPLICIT NONE
+        REAL, DIMENSION(:), INTENT(INOUT) :: x ! Declared in interface block
+        REAL, DIMENSION(:), INTENT(INOUT) :: y ! Declared in interface block
+        INTEGER, INTENT(IN) :: n
+        END SUBROUTINE proc
+    END INTERFACE
+
+
+! Note Fortran 2003 and on includes an IMPORT statement that can modify
+! this behaviour. If an IMPORT statement appears in an interface definition
+! then the variables specified in the IMPORT statement will be imported from
+! the host scoping unit. 
+! If the IMPORT statement appears without a list of variables, then all of 
+! the variables in the host scoping unit will be imported. 
+! Examples:
+
+    IMPORT :: a, b      ! Import variables a and b only 
+    IMPORT              ! import all variables in host scoping unit 
