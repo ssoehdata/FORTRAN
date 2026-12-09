@@ -1,3 +1,4 @@
+! Figure 14-2
 PROGRAM open_file 
 !      
 !   Purpose: 

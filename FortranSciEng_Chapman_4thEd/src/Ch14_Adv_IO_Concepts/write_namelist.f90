@@ -1,3 +1,5 @@
+! Figure 14-3
+
 PROGRAM write_namelist
 !   Purpose:
 !       To illustrate a NAMELIST directed WRITE statement
