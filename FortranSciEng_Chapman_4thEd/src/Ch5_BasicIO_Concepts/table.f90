@@ -16,8 +16,9 @@ INTEGER :: square         ! The sauare of i
 REAL    :: square_root     ! The square root of i 
 
 ! Print the title of the table on a new page. 
+WRITE(*,*)
 WRITE(*, 100)
-100 FORMAT (T3, 'Table fo Square Roots, Squares, and Cubes'/)
+100 FORMAT (T3, 'Table for Square Roots, Squares, and Cubes'/)
 
 ! Print the column headings after skipping one line.
 WRITE(*,110)
@@ -33,5 +34,8 @@ DO i = 1, 10
     WRITE(*, 130) i, square_root, square, cube 
     130 FORMAT (1X, T4, I4, T13, F10.6, T27, I6, T37, I6)
 END DO
+WRITE(*,*)                      ! Add blank space at end of output
 
 END PROGRAM table
+
+
